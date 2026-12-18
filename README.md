@@ -1,4 +1,4 @@
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/Alex64linux/NerW/blob/main/LICENSE)
 
 ```text
  _   _           _    _
@@ -155,6 +155,43 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -O2 nerw.c -o nerw
 ./nerw hello.Nerw
 ```
 
+## Installation
+
+### Linux
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Alex64linux/NerW.git
+cd NerW
+```
+
+Compile NerW:
+
+```bash
+gcc -std=c11 -Wall -Wextra -Wpedantic -O2 nerw.c -o nerw
+```
+
+Install it system-wide:
+
+```bash
+sudo install -m 755 nerw /usr/local/bin/nerw
+```
+
+Verify the installation:
+
+```bash
+nerw hello.Nerw
+```
+
+### Uninstall
+
+Remove the installed binary:
+
+```bash
+sudo rm /usr/local/bin/nerw
+```
+
 ## Testing
 
 Functional, edge/error, memory verification, and benchmark scripts live in their respective directories. Run them with your compiled binary (for example via `NERW_BIN` and `TEST_TIMEOUT`) and treat wall-clock benchmarks as environment-specific.
@@ -165,4 +202,4 @@ Contributions, bug reports, ideas, and pull requests are welcome. See `CONTRIBUT
 
 ## License
 
-NerW is released under the MIT License. See [LICENSE](LICENSE).
+NerW is released under the MIT License. See [LICENSE](https://github.com/Alex64linux/NerW/blob/main/LICENSE).
