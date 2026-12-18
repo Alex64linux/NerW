@@ -1,6 +1,0 @@
-let healthy be 1
-if healthy is 1 then
-    log "service healthy"
-else
-    log "service degraded"
-end
