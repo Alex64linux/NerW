@@ -1,0 +1,7 @@
+# While loop with a counter
+let counter be 1
+while counter is less than 4
+    log "Count: " + counter
+    let counter be counter + 1
+end
+log "Finished"

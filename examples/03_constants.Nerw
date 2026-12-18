@@ -1,0 +1,3 @@
+# Constants
+keep language as "NerW"
+log "This language is " + language

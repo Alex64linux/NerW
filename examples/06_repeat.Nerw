@@ -1,0 +1,4 @@
+# Repeat a block a fixed number of times
+repeat 3 times
+    log "NerW is running"
+end

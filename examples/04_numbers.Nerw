@@ -1,0 +1,7 @@
+# Number arithmetic
+let first be 20
+let second be 22
+let answer be first + second
+log "The answer is " + answer
+let difference be answer - 2
+log "After subtracting 2: " + difference

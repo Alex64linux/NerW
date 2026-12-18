@@ -1,0 +1,4 @@
+# Write text to a file, then read it back
+write "Hello from a NerW file!" to "hello.txt"
+read "hello.txt" into content
+log content

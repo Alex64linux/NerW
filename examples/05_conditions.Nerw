@@ -1,0 +1,10 @@
+# Conditions
+let score be 42
+if score is greater than 10 then
+    log "The score is greater than 10"
+else
+    log "The score is 10 or less"
+end
+if score is 42 then
+    log "Exact match"
+end

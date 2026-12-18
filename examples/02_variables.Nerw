@@ -1,0 +1,4 @@
+# Variables and string concatenation
+let name be "NerW"
+let message be "Hello, " + name
+log message

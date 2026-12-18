@@ -1,0 +1,4 @@
+# Run an external command and capture its output and exit status
+run "printf 'Hello from an external command'" into output status result
+log output
+log "Exit status: " + result

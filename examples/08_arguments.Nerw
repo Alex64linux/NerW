@@ -1,0 +1,3 @@
+# Read the first command-line argument, or use a default
+arg 1 into name or "world"
+log "Hello, " + name + "!"
