@@ -5,3 +5,10 @@ nerw
 *.log
 node_modules/
 .DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Build artifacts
+nerw_san

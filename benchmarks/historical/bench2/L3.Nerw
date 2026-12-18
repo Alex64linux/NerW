@@ -1,0 +1,6 @@
+
+repeat 500000 times
+    let a be 1
+    let b be 1
+end
+log "ok"

@@ -1,0 +1,2 @@
+run "echo hello" into out status code
+log out code

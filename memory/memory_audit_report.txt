@@ -1,0 +1,75 @@
+NERW MEMORY AUDIT
+=================
+Data         : 2026-12-19 00:00:14
+Sorgente     : /home/alex64/projects/auto-lang/native-c/nerw.c
+SHA256       : 6c89723d15e0aad082328e278b7ec5c9955a52bb33df4178d537d5edee69f7c1
+Compilatore  : gcc (GCC) 16.2.1 20261122
+Flag         : -std=c11 -O1 -g -Wall -Wextra -Wpedantic -fsanitize=address,undefined
+Warning      : 0 (vedi /home/alex64/projects/auto-lang/native-c/memory_audit/build.stderr.log)
+Timeout/caso : 120s
+LeakSanitizer: attivo (detect_leaks=1), nessuna soppressione
+
+[empty]
+  Esito       : PASS
+  Exit code   : 0
+  Byte persi  : -
+  Sanitizer   : nessuno
+  Nota        :
+  Log         : /home/alex64/projects/auto-lang/native-c/memory_audit/empty/
+                (stdout.txt, stderr.txt, asan.log.*, ubsan.log.*)
+
+[log]
+  Esito       : PASS
+  Exit code   : 0
+  Byte persi  : -
+  Sanitizer   : nessuno
+  Nota        :
+  Log         : /home/alex64/projects/auto-lang/native-c/memory_audit/log/
+                (stdout.txt, stderr.txt, asan.log.*, ubsan.log.*)
+
+[vars10k]
+  Esito       : PASS
+  Exit code   : 0
+  Byte persi  : -
+  Sanitizer   : nessuno
+  Nota        :
+  Log         : /home/alex64/projects/auto-lang/native-c/memory_audit/vars10k/
+                (stdout.txt, stderr.txt, asan.log.*, ubsan.log.*)
+
+[str1m]
+  Esito       : PASS
+  Exit code   : 0
+  Byte persi  : -
+  Sanitizer   : nessuno
+  Nota        :
+  Log         : /home/alex64/projects/auto-lang/native-c/memory_audit/str1m/
+                (stdout.txt, stderr.txt, asan.log.*, ubsan.log.*)
+
+[io10m]
+  Esito       : PASS
+  Exit code   : 0
+  Byte persi  : -
+  Sanitizer   : nessuno
+  Nota        : data.out di 10485760 byte
+  Log         : /home/alex64/projects/auto-lang/native-c/memory_audit/io10m/
+                (stdout.txt, stderr.txt, asan.log.*, ubsan.log.*)
+
+[proc]
+  Esito       : PASS
+  Exit code   : 0
+  Byte persi  : -
+  Sanitizer   : nessuno
+  Nota        :
+  Log         : /home/alex64/projects/auto-lang/native-c/memory_audit/proc/
+                (stdout.txt, stderr.txt, asan.log.*, ubsan.log.*)
+
+[err_unterm]
+  Esito       : PASS
+  Exit code   : 1
+  Byte persi  : -
+  Sanitizer   : nessuno
+  Nota        : errore del linguaggio atteso (exit 1), nessun errore di memoria
+  Log         : /home/alex64/projects/auto-lang/native-c/memory_audit/err_unterm/
+                (stdout.txt, stderr.txt, asan.log.*, ubsan.log.*)
+
+RIEPILOGO: 7 PASS, 0 FAIL su 7 casi

@@ -1,0 +1,2 @@
+run "sh -c 'echo err >&2'" errors e status s
+log e

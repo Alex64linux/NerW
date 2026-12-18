@@ -1,0 +1,3 @@
+read "/home/alex64/projects/auto-lang/native-c/memory_audit/io10m/data.in" into blob
+write blob to "/home/alex64/projects/auto-lang/native-c/memory_audit/io10m/data.out"
+log "io ok"

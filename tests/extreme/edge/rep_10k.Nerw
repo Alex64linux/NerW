@@ -1,0 +1,4 @@
+repeat 10000 times
+let x be 1
+end
+log "done"

@@ -1,0 +1,3 @@
+let in_s be "ping"
+run "cat" from in_s into o
+log o

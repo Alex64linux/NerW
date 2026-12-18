@@ -1,0 +1,4 @@
+repeat 0 times
+log "no"
+end
+log "ok"

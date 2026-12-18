@@ -1,0 +1,7 @@
+repeat 5 times
+if 1 is 1 then
+log "y"
+else
+log "n"
+end
+end

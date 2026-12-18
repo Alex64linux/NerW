@@ -1,0 +1,4 @@
+read "/tmp/nerw_ext.gXAqts/big10m.bin" into d
+write d to "/tmp/nerw_ext.gXAqts/out10m.bin"
+read "/tmp/nerw_ext.gXAqts/out10m.bin" into d2
+log d2

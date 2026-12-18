@@ -1,0 +1,5 @@
+
+repeat 500000 times
+
+end
+log "ok"

@@ -1,0 +1,5 @@
+let i be 0
+while i is less than 50
+let i be i + 1
+end
+log i

@@ -1,0 +1,2 @@
+read "/tmp/nerw_ext.gXAqts/empty.bin" into e
+log e

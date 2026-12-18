@@ -1,0 +1,7 @@
+let i be 0
+let s be ""
+while i is less than 20000
+    let s be s + "x"
+    let i be i + 1
+end
+log "ok"

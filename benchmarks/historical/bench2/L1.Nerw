@@ -1,0 +1,5 @@
+let x be 7
+repeat 500000 times
+    let a be x
+end
+log "ok"
