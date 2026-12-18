@@ -1,7 +1,0 @@
-
-repeat 500000 times
-    if 1 is 1 then
-        let a be 1
-    end
-end
-log "ok"

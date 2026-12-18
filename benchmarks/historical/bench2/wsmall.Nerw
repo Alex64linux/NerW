@@ -1,7 +1,0 @@
-let i be 0
-let s be 0
-while i is less than 20000
-    let s be s + i
-    let i be i + 1
-end
-log s
