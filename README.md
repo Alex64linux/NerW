@@ -31,7 +31,7 @@ Instead of relying on dense punctuation, braces, semicolons, or symbolic operato
 ### Lexical Rules
 
 - Comments begin with `#` and run to the end of the line.
-- String literals are enclosed in double quotes (`""`). Parentheses, braces, semicolons, and symbolic operators are outside NerW's intended style (and `(` has been observed to trigger a parse error in current runs)[cite: 2].
+- String literals are enclosed in double quotes (`""`). Parentheses, braces, semicolons, and symbolic operators are outside NerW's intended style (and `(` has been observed to trigger a parse error in current runs).
 - Blocks close with `end`.
 - Reserved keywords (all preserved): `let`, `be`, `keep`, `as`, `log`, `wait`, `second`, `seconds`, `arg`, `into`, `or`, `stop`, `write`, `to`, `read`, `run`, `from`, `errors`, `status`, `if`, `then`, `else`, `end`, `repeat`, `times`, `while`, `not`, `and`, `file`, `folder`, `exists`, `is`, `less`, `than`, `greater`, `failed`, `succeeded`, `running`.
 
@@ -96,6 +96,140 @@ The following keywords and constructs are reserved or referenced in diagnostics/
 - Loop exit: `stop` inside `repeat` and `while`.
 - Condition grammar: `is`, `less than`, `greater`, `not`, `and`, `or`, `file ... exists`, `folder ... exists`, `failed`, `succeeded`, `running`, including operator precedence and top-level stray `end` handling (`ERR-E03`).
 
+## Examples
+
+### 1. Hello World
+
+Print a greeting directly to standard output.
+
+```nerw
+log "Hello from NerW"
+```
+
+Expected output:
+
+```text
+Hello from NerW
+```
+
+### 2. Variables
+
+Combine a mutable binding and a constant in the same script.
+
+```nerw
+keep service as "nerw-worker"
+let state be "ready"
+log service
+log state
+```
+
+Expected output:
+
+```text
+nerw-worker
+ready
+```
+
+### 3. Loops
+
+Run both a fixed-count `repeat` block and a condition-driven `while` block.
+
+```nerw
+repeat 3 times
+    log "tick"
+end
+
+let runs be 0
+while runs less than 2
+    log "looping"
+    let runs be 2
+end
+```
+
+Expected output:
+
+```text
+tick
+tick
+tick
+looping
+```
+
+### 4. Conditions
+
+Branch between primary and fallback paths using `if`, `then`, and `else`.
+
+```nerw
+let healthy be 1
+if healthy is 1 then
+    log "service healthy"
+else
+    log "service degraded"
+end
+```
+
+Expected output:
+
+```text
+service healthy
+```
+
+### 5. File Operations
+
+Write text to a file and read it back into a variable.
+
+```nerw
+write "status=ok" to "/tmp/nerw_status.txt"
+read "/tmp/nerw_status.txt" into payload
+log payload
+```
+
+Expected output:
+
+```text
+status=ok
+```
+
+### 6. Process Execution
+
+Execute a Unix command while feeding input and capturing output, errors, and status.
+
+```nerw
+let input_text be "hello unix"
+run "cat" from input_text into out errors err status rc
+log out
+log rc
+```
+
+Expected output:
+
+```text
+hello unix
+0
+```
+
+### 7. Arguments
+
+Not included as a runnable example yet: `arg` is a reserved keyword, but its exact indexing and CLI argument grammar still need verification in `nerw.c` before being published as a working script.
+
+### 8. Automation Script
+
+Prepare a small health snapshot, run a system check, and persist the recorded output.
+
+```nerw
+keep target_host as "localhost"
+run "uname -s" into kernel_name errors kernel_err status kernel_rc
+
+if kernel_rc is 0 then
+    write kernel_name to "/tmp/nerw_host_check.txt"
+    read "/tmp/nerw_host_check.txt" into saved
+    log target_host
+    log saved
+else
+    log kernel_err
+end
+```
+
 ## Quick Start
 
 ### Requirements
@@ -113,20 +247,6 @@ gcc -std=c11 -Wall -Wextra -Wpedantic -O2 nerw.c -o nerw
 
 ```bash
 ./nerw hello.Nerw
-```
-
-## Example
-
-```nerw
-let greeting be "NerW ready"
-log greeting
-
-repeat 3 times
-    log "tick"
-end
-
-run "echo ok" into out status rc
-log out
 ```
 
 ## Testing
