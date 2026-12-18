@@ -1,17 +1,4 @@
 #!/usr/bin/env bash
-# verify_memory.sh - audit di memoria di NerW con ASan + LSan + UBSan.
-#
-# Non modifica nerw.c e non disattiva nessun controllo dei sanitizer.
-# Compila una copia instrumentata in memory_audit/nerw_san ed esegue 7 casi.
-#
-# Uso:    ./verify_memory.sh
-# Exit:   0 = tutti PASS, 1 = almeno un FAIL, 2 = compilazione fallita
-#
-# Variabili opzionali:
-#   NERW_SRC   sorgente da compilare   (default: nerw.c accanto allo script)
-#   TIMEOUT_S  timeout per caso, in s  (default: 120)
-#   CC         compilatore             (default: gcc)
-
 set -u
 set -o pipefail
 shopt -s nullglob
@@ -29,7 +16,8 @@ CASES=(empty log vars10k str1m io10m proc err_unterm)
 
 declare -A R_STATUS R_RC R_LEAK R_TYPE R_NOTE R_DIR
 
-# ------------------------------------------------------------------ compilazione
+#Compilatioooooon
+
 if [[ ! -f "$SRC" ]]; then
     echo "Sorgente non trovato: $SRC" >&2
     exit 2
@@ -53,7 +41,7 @@ if [[ $BUILD_RC -ne 0 ]]; then
     exit 2
 fi
 
-# ------------------------------------------------------------------ generatori
+#generators
 prepare_case() {
     local name="$1" dir="$WORK/$1"
     rm -rf "$dir"
@@ -95,7 +83,7 @@ prepare_case() {
     esac
 }
 
-# ------------------------------------------------------------------ esecuzione
+#execution
 run_case() {
     local name="$1" expect="$2"      # expect: ok | error
     local dir="$WORK/$name"
@@ -180,8 +168,7 @@ for c in "${CASES[@]}"; do
         run_case "$c" ok
     fi
 done
-
-# ------------------------------------------------------------------ report
+#report
 PASS_N=0
 FAIL_N=0
 for c in "${CASES[@]}"; do
