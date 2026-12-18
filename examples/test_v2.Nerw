@@ -1,0 +1,22 @@
+# Test NerW v0.2
+arg 1 into target or "localhost"
+
+let a be "yes"
+let b be "yes1"
+let c be "yes2"
+log a b c
+
+run "uname -s -r" into sys_info
+log "Sistema:" sys_info
+
+run "grep Linux" from sys_info into match status code
+if code is 0 {
+    log "Trovato:" match
+} else {
+    log "Non e Linux"
+}
+
+if not folder "/tmp/nerw_demo" exists {
+    run "mkdir -p /tmp/nerw_demo" or stop "Impossibile creare /tmp/nerw_demo"
+    log "Cartella creata!"
+}

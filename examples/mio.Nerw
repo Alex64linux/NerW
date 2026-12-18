@@ -1,0 +1,8 @@
+run "echo ciao" into out status code
+log out code
+
+run "false" status code
+log code
+
+run "false" or stop "fermato bene"
+log "questa riga NON deve uscire"

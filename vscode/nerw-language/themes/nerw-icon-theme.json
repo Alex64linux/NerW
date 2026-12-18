@@ -1,0 +1,14 @@
+{
+  "inherits": "vs-seti",
+  "iconDefinitions": {
+    "_nerw_icon": {
+      "iconPath": "../images/icon.png"
+    }
+  },
+  "fileExtensions": {
+    "nerw": "_nerw_icon"
+  },
+  "languageIds": {
+    "nerw": "_nerw_icon"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "nerw-lang",
+  "displayName": "NerW Syntax",
+  "description": "Syntax highlighting and run button for NerW orchestration scripts",
+  "version": "1.2.1",
+  "publisher": "alex64",
+  "engines": {
+    "vscode": "^1.70.0"
+  },
+  "main": "./src/extension.js",
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:nerw"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "nerw",
+        "aliases": [
+          "NerW",
+          "nerw"
+        ],
+        "extensions": [
+          ".Nerw",
+          ".nerw"
+        ],
+        "configuration": "./language-configuration/nerw.language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "nerw",
+        "scopeName": "source.nerw",
+        "path": "./syntaxes/nerw.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "nerw.runFile",
+        "title": "NerW: Run Current File",
+        "icon": "$(play)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "nerw.runFile",
+          "when": "editorLangId == nerw",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "NerW",
+      "properties": {
+        "nerw.binaryPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional path to compiled nerw binary (defaults to ~/projects/auto-lang/native-c/nerw)"
+        }
+      }
+    },
+    "snippets": [
+      {
+        "language": "nerw",
+        "path": "./snippets/nerw.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "NerW Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/nerw-color-theme.json"
+      }
+    ]
+  },
+  "icon": "images/icon.png"
+}

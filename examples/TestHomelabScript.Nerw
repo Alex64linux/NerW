@@ -1,0 +1,4 @@
+run "hello.py"
+    if failed then
+    log "error"
+end

@@ -1,0 +1,9 @@
+let service1 be "jellyfin"
+if service1 is running
+    then
+    log "running"
+
+else
+    log "offline"
+end
+

@@ -1,0 +1,80 @@
+{
+  "$schema": "vscode://schemas/color-theme",
+  "name": "NerW Dark",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#0f1419",
+    "editor.foreground": "#e6edf3",
+    "editorLineNumber.foreground": "#6e7681",
+    "editorCursor.foreground": "#58a6ff",
+    "editor.selectionBackground": "#1f6feb44",
+    "terminal.background": "#0f1419",
+    "terminal.foreground": "#e6edf3"
+  },
+  "tokenColors": [
+    {
+      "name": "Comments",
+      "scope": "comment.line.number-sign.nerw",
+      "settings": {
+        "foreground": "#6e7681",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "name": "Strings",
+      "scope": "string.quoted.double.nerw",
+      "settings": {
+        "foreground": "#7ee787"
+      }
+    },
+    {
+      "name": "String escapes",
+      "scope": "constant.character.escape.nerw",
+      "settings": {
+        "foreground": "#ffa657"
+      }
+    },
+    {
+      "name": "Numbers",
+      "scope": "constant.numeric.nerw",
+      "settings": {
+        "foreground": "#79c0ff"
+      }
+    },
+    {
+      "name": "Control keywords",
+      "scope": "keyword.control.nerw",
+      "settings": {
+        "foreground": "#ff7b72"
+      }
+    },
+    {
+      "name": "Orchestration keywords",
+      "scope": "keyword.other.orchestration.nerw",
+      "settings": {
+        "foreground": "#d2a8ff"
+      }
+    },
+    {
+      "name": "Logic and predicates",
+      "scope": "entity.name.type.nerw",
+      "settings": {
+        "foreground": "#58a6ff"
+      }
+    },
+    {
+      "name": "Arithmetic operators",
+      "scope": "keyword.operator.arithmetic.nerw",
+      "settings": {
+        "foreground": "#ffa657"
+      }
+    },
+    {
+      "name": "Identifiers",
+      "scope": "variable.other.nerw",
+      "settings": {
+        "foreground": "#e6edf3"
+      }
+    }
+  ]
+}
