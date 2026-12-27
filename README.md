@@ -225,6 +225,16 @@ cp -r vscode/nerw-language ~/.var/app/com.vscodium.codium/data/codium/extensions
 flatpak run com.vscodium.codium --list-extensions --show-versions | grep -i nerw
 ```
 
+If the theme does not show up, open **Preferences: Color Theme** or check **Developer: Open Extensions Log**. Set `nerw.binaryPath` to `/usr/local/bin/nerw` if needed.
+
+## Troubleshooting
+
+- **`Cannot open 'hello.Nerw'`:** run from `examples/` or pass an explicit script path.
+- **Copy fails:** run from the repo root (`NerW/`) or use full paths.
+- **Missing `gcc` / auth differences:** install `gcc` with your distro tool (`doas` / `sudo` / `apk`).
+- **Flatpak ignores extensions:** use `data/codium/extensions` (not `data/vscode/extensions` or `~/.vscode-oss/extensions`) and run via `flatpak run com.vscodium.codium`.
+- **Startup noise:** `Permission denied` on a directory path, `zypak-helper`, `enable-wayland-ime`, and wrapper/runtime lines are usually safe to ignore unless `nerw-lang` errors out.
+
 ## Contributing
 
 Contributions, bug reports, ideas, and pull requests are welcome. See `CONTRIBUTING.md` and verify builds with `-std=c11 -Wall -Wextra -Wpedantic -O2` before opening a PR.
