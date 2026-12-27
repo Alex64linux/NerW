@@ -208,14 +208,22 @@ Copy `vscode/nerw-language` into your extensions folder and restart VSCodium:
 
 - **Native:** `~/.vscode-oss/extensions/nerw-language`
 - **Flatpak (`com.vscodium.codium`):** check the active folder first, then copy there (verify per machine; sandboxed paths can differ):
-bash
+
+```bash
 find ~/.var/app/com.vscodium.codium -maxdepth 5 -name 'extensions' 2>/dev/null
+```
 
+```bash
 rm -rf ~/.var/app/com.vscodium.codium/data/codium/extensions/nerw-language
+```
 
+```bash
 cp -r vscode/nerw-language ~/.var/app/com.vscodium.codium/data/codium/extensions/nerw-language
+```
 
+```bash
 flatpak run com.vscodium.codium --list-extensions --show-versions | grep -i nerw
+```
 
 ## Contributing
 
