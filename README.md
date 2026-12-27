@@ -11,7 +11,7 @@
 
 # NerW
 
-An independent, lightweight scripting language written in C for Unix automation and task orchestration.
+A lightweight scripting language written in C for Unix automation and task orchestration.
 
 ## Non-Goals (What NerW is NOT)
 - **Not a replacement for C, Rust, or Python:** a small C11 automation runner for local/homelab scripts, not a general-purpose systems language.
