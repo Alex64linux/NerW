@@ -202,6 +202,42 @@ sudo rm /usr/local/bin/nerw
 
 Functional, edge/error, memory verification, and benchmark scripts live in their respective directories. Run them with your compiled binary (for example via `NERW_BIN` and `TEST_TIMEOUT`) and treat wall-clock benchmarks as environment-specific.
 
+## Editor Support (VSCodium)
+
+The repository ships a language extension under `vscode/nerw-language`.
+
+### Native / local install
+
+Copy `vscode/nerw-language` into your local extensions folder (for example `~/.vscode-oss/extensions/nerw-language`), restart VSCodium, and confirm `nerw.binaryPath` points to `/usr/local/bin/nerw` if auto-detection is not used.
+
+### Flatpak VSCodium
+
+Flatpak sandboxes do not automatically read native extension directories. Always verify the active path on the current machine (for example, paths seen on a main rig or secondary laptop such as a ThinkPad T460 may differ):
+
+find ~/.var/app/com.vscodium.codium -maxdepth 5 -name 'extensions' 2>/dev/null
+flatpak run com.vscodium.codium --list-extensions --show-versions
+
+Copy into the active extensions directory (verified on the Flatpak host as ~/.var/app/com.vscodium.codium/data/codium/extensions/nerw-language, pending re-check per host):
+Bash
+
+mkdir -p ~/.var/app/com.vscodium.codium/data/codium/extensions
+rm -rf ~/.var/app/com.vscodium.codium/data/codium/extensions/nerw-language
+cp -r vscode/nerw-language ~/.var/app/com.vscodium.codium/data/codium/extensions/nerw-language
+flatpak run com.vscodium.codium --list-extensions --show-versions | grep -i nerw
+
+After restarting VSCodium, check Preferences: Color Theme and Developer: Open Extensions Log if the theme or extension host needs verification.
+Troubleshooting
+
+    Cannot open 'hello.Nerw': the file is missing from the current directory; run scripts from examples/ or pass an explicit path.
+
+    Wrong relative copy path: cp -r vscode/nerw-language ... fails outside the repo root; cd into NerW first or use full paths.
+
+    Missing gcc / privilege helper differences: install the C11 toolchain with your distro's package manager and privilege tool (for example doas apk add gcc on Chimera Linux).
+
+    Flatpak ignored extensions / CLI missing in PATH: code or codium may not be exposed natively; use flatpak run com.vscodium.codium and target the data/codium/extensions directory rather than data/vscode/extensions or ~/.vscode-oss/extensions.
+
+    Non-blocking startup noise: Permission denied when passing a directory as a command instead of ls/cd, or Flatpak wrapper/Electron/Wayland messages (zypak-helper, enable-wayland-ime, runtime setup lines, 'ruby' is not available) are usually noise unless nerw-lang reports an error in the extension log.
+
 ## Contributing
 
 Contributions, bug reports, ideas, and pull requests are welcome. See `CONTRIBUTING.md` and verify builds with `-std=c11 -Wall -Wextra -Wpedantic -O2` before opening a PR.
