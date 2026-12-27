@@ -13,6 +13,12 @@
 
 An independent, lightweight scripting language written in C for Unix automation and task orchestration.
 
+## Non-Goals (What NerW is NOT)
+- **Not a replacement for C, Rust, or Python:** a small C11 automation runner for local/homelab scripts, not a general-purpose systems language.
+- **Not a benchmark competitor:** this project focuses on readable syntax and practical local automation, not beating mature compilers or runtimes.
+- **Not production-hardened yet:** rough edges, known edge-case bugs (e.g. `ERR-E03`), and breaking changes are expected.
+- **Not AI-free cosplay:** the language design and automation workflows are mine, built with AI assistance during drafting and iteration.
+
 ## Philosophy
 
 NerW follows a simple principle: **less symbols, more words**.
@@ -203,9 +209,3 @@ Contributions, bug reports, ideas, and pull requests are welcome. See `CONTRIBUT
 ## License
 
 NerW is released under the MIT License. See [LICENSE](https://github.com/Alex64linux/NerW/blob/main/LICENSE).
-
-## Non-Goals (What NerW is NOT)
-- **Not a replacement for C, Rust, or Python:** small C11 automation runner for local/homelab scripts, not a general-purpose systems language.
-- **Not a benchmark competitor:** timing checks are internal sanity/regression measurements, not claims of beating mature compilers or runtimes.
-- **Not production-hardened yet:** rough edges, known edge-case bugs (e.g. `ERR-E03`), and breaking changes are expected.
-- **Not AI-free cosplay:** design and automation workflows are mine, built with AI assistance during drafting and iteration.
